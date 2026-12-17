@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://6lwbb5jatf4o" path="res://Scenes/killy_thingy.tscn" id="3_8rbpu"]
 [ext_resource type="PackedScene" uid="uid://ccfhdarirujcc" path="res://Scenes/pipe.tscn" id="3_xylue"]
 [ext_resource type="Texture2D" uid="uid://ckvjmitocno4w" path="res://bg.jpg" id="4_xylue"]
+[ext_resource type="Texture2D" uid="uid://da7rs05nbvduw" path="res://scoreBg.png" id="6_tj5wv"]
 
 [node name="Level" type="Node2D" unique_id=2108203342 node_paths=PackedStringArray("playerSpawnPos", "camera", "scoreText")]
 script = ExtResource("1_0ba56")
@@ -46,6 +47,10 @@ layout_mode = 3
 anchors_preset = 0
 offset_right = 640.0
 offset_bottom = 1154.0
+
+[node name="Sprite2D" type="Sprite2D" parent="Camera2D/CanvasLayer/Control" unique_id=826092967]
+position = Vector2(307, 97)
+texture = ExtResource("6_tj5wv")
 
 [node name="RichTextLabel" type="RichTextLabel" parent="Camera2D/CanvasLayer/Control" unique_id=732479495]
 layout_mode = 0
