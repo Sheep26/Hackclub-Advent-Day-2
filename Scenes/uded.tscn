@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://dg0n3upe1400h"]
+
+[ext_resource type="Script" uid="uid://dlwv5bqa5gqca" path="res://Scenes/ede.gd" id="1_01kld"]
+
+[node name="Uded" type="Node2D" unique_id=256692220]
+script = ExtResource("1_01kld")
+
+[node name="Control" type="Control" parent="." unique_id=84061801]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 1153.0
+
+[node name="Button" type="Button" parent="Control" unique_id=1517479061]
+layout_mode = 0
+offset_left = 236.0
+offset_top = 521.0
+offset_right = 598.0
+offset_bottom = 766.0
+text = "Retry"
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Control" unique_id=1846984567]
+layout_mode = 0
+offset_left = 217.0
+offset_top = 253.0
+offset_right = 709.0
+offset_bottom = 417.0
+text = "U died :sob:"
+resize_font_to_fit = true
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="Control" unique_id=1823850502]
+layout_mode = 0
+offset_left = 21.0
+offset_top = 404.0
+offset_right = 479.0
+offset_bottom = 510.0
+text = "Wanna retry?"
+resize_font_to_fit = true
+
+[connection signal="pressed" from="Control/Button" to="." method="_on_button_pressed"]

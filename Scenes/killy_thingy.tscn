@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://6lwbb5jatf4o"]
+
+[ext_resource type="Script" uid="uid://dvh0r7wp2uv50" path="res://Scripts/killy_thing.gd" id="1_57lys"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sokmq"]
+size = Vector2(647, 10)
+
+[node name="Killy thingy" type="Area2D" unique_id=855518564]
+script = ExtResource("1_57lys")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1061069999]
+position = Vector2(323.5, 5)
+shape = SubResource("RectangleShape2D_sokmq")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

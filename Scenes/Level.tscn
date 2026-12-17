@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://dxon0mk8dgivo"]
+
+[ext_resource type="Script" uid="uid://b8vffe7fik1nm" path="res://Scripts/level.gd" id="1_0ba56"]
+[ext_resource type="PackedScene" uid="uid://dyrxqedttqfp3" path="res://Scenes/playuh.tscn" id="2_vsvp5"]
+[ext_resource type="PackedScene" uid="uid://6lwbb5jatf4o" path="res://Scenes/killy_thingy.tscn" id="3_8rbpu"]
+[ext_resource type="PackedScene" uid="uid://ccfhdarirujcc" path="res://Scenes/pipe.tscn" id="3_xylue"]
+[ext_resource type="Texture2D" uid="uid://ckvjmitocno4w" path="res://bg.jpg" id="4_xylue"]
+
+[node name="Level" type="Node2D" unique_id=2108203342 node_paths=PackedStringArray("playerSpawnPos", "camera", "scoreText")]
+script = ExtResource("1_0ba56")
+playerSpawnPos = NodePath("PlayerSpawnPos")
+playerScene = ExtResource("2_vsvp5")
+pipeScene = ExtResource("3_xylue")
+pipeSpacing = 300
+pipeSpawnAread = 800
+pipeGapYMin = -150
+pipeGapYMax = 220
+camera = NodePath("Camera2D")
+scoreText = NodePath("Camera2D/CanvasLayer/Control/RichTextLabel")
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=546181599]
+repeat_size = Vector2(640, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=1968473725]
+position = Vector2(322.5, 570.50006)
+scale = Vector2(1.0716666, 2.9225001)
+texture = ExtResource("4_xylue")
+
+[node name="PlayerSpawnPos" type="Node2D" parent="." unique_id=737045446]
+position = Vector2(113, 424)
+
+[node name="Top Killy thingy" parent="." unique_id=855518564 instance=ExtResource("3_8rbpu")]
+
+[node name="Bottom Killy thingy" parent="." unique_id=213367986 instance=ExtResource("3_8rbpu")]
+position = Vector2(1, 1142)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=295334645]
+offset = Vector2(200, 570)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Camera2D" unique_id=2046606565]
+layer = 999
+
+[node name="Control" type="Control" parent="Camera2D/CanvasLayer" unique_id=699507292]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 1154.0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Camera2D/CanvasLayer/Control" unique_id=732479495]
+layout_mode = 0
+offset_left = 138.0
+offset_top = 46.0
+offset_right = 476.0
+offset_bottom = 147.0
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+resize_font_to_fit = true
